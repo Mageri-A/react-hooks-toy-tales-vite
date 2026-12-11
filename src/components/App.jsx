@@ -27,6 +27,11 @@ function App() {
     setToys([...toys, newToy]);
   }
 
+  // Called by ToyCard after a successful DELETE; keeps every toy except the deleted one
+  function handleDeleteToy(deletedId) {
+    setToys(toys.filter((toy) => toy.id !== deletedId));
+  }
+
   return (
     <>
       <Header />
@@ -34,7 +39,7 @@ function App() {
       <div className="buttonContainer">
         <button onClick={handleClick}>Add a Toy</button>
       </div>
-      <ToyContainer toys={toys} />
+      <ToyContainer toys={toys} onDeleteToy={handleDeleteToy} />
     </>
   );
 }
